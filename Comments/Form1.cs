@@ -28,14 +28,29 @@ namespace Comments
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            LoadComments();
+            try
+            {
+                LoadComments();
+            }
+            catch (Exception ex)
+            {
+                DialogResult result = MessageBox.Show("Не вдалося підключитися до бази даних.\n\n" + ex.Message + "\n\nПродовжити роботу без бази?","Помилка підключення",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result == DialogResult.No)
+                {
+                    Close(); 
+                }
+            }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             string author = txtAuthor.Text.Trim();
             string text = txtText.Text.Trim();
-            int rating = (int)numRating.Value;
+            int rating = Convert.ToInt32(numRating.Value);
 
             if (author == "" || text == "")
             {
